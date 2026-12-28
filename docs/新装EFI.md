@@ -1,26 +1,28 @@
-# 从零准备 RedmiBook 14 II 4700U 的 EFI
+# 从零准备 OpenCore EFI
 
-适用设备为 RedmiBook 14 II 锐龙版、TM1951 主板、Ryzen 7 4700U 8 核，系统面向 macOS Sequoia 15。4500U 等其他规格需要不同的核心数补丁，不能直接混用。
+适用于 RedmiBook 14 II 锐龙版、TM1951 主板、Ryzen 7 4700U（8 核），目标系统为 macOS Sequoia 15。4500U 等规格的核心数和硬件配置需要另行适配。公开包采用预览发布，配置和文件校验已经通过，公开组合尚未实机冷启动或从零安装验证。
 
-## 下载和复制
+## 下载与复制
 
-1. 下载 [EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) 中的 EFI ZIP 并解压。独立引导目录是包内的 EFI，含 BOOT 与 OC。
-2. 自备 macOS Sequoia 15 安装介质，或使用已经安装的系统。用 GPT 分区的启动 U 盘，找到其独立的 FAT32 EFI 分区。将整个 EFI 目录复制到该分区根目录。
-3. 确认分区里有 EFI/BOOT/BOOTX64.efi 和 EFI/OC/config.plist。通过固件启动菜单选该 U 盘的 UEFI 项，再在 OpenCore 里选安装卷或已经安装的系统卷。当前使用的启动 U 盘可保留用于回退。
+1. 从 [EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) 的 **Assets** 下载 **RedmiBook14II-4700U-Sequoia-efi-v1.1.0-preview.zip**。Sources.zip 是上游源码附件。可用 shasum -a 256 对下载的 ZIP 计算 SHA-256，再与发布页校验清单里的同名文件一行比较。
+2. 自行准备 Sequoia 15 安装介质，或使用已有的 Sequoia 系统。制作安装介质时请根据 Apple 的说明核对目标盘。 [Apple 可引导安装介质说明](https://support.apple.com/zh-cn/101578)
+3. 找到目标 GPT 启动 U 盘的 **FAT32 EFI 分区**。把解压后的整个 EFI 目录复制到此分区根目录。最终路径应为 EFI/BOOT/BOOTX64.efi 与 EFI/OC/config.plist。先确认目标磁盘是外置 U 盘，保留其原 EFI 和一份可用引导。
+4. 在固件启动菜单选择该 U 盘的 UEFI 启动项，再在 OpenCore 里选 Sequoia 安装卷或已安装的系统卷。
+5. 如需使用 Apple 账户服务，请为本机生成独立的 SMBIOS 标识并保留 MacBookPro16,2 机型。公开配置里的本机识别字段已清除。
 
-## 基础和增强两种用法
+## 基础与增强
 
-- **基础 EFI** 可直接复制到新的启动 U 盘，无需已有 EFI。它使用基本显示和 OpenCore 内置选择器，内置 Realtek Wi-Fi、蓝牙和 AMD 核显加速需使用增强配置。
-- **增强 EFI** 在联网的 Mac 上解压发布包，双击「生成增强EFI.command」。工具从各项目的官方发布地址下载并校验固定版本的驱动，在桌面生成新的 EFI。然后复制生成的 EFI 目录。若使用其他系统，可参照发布包 Extras/UPSTREAM-ASSETS.json，从对应上游 ZIP 提取所列的 kext 到 EFI/OC/Kexts，再使用 Extras/config-extra-hardware.plist 作为 EFI/OC/config.plist。
-- 基础和增强两套都有引导器、AMD 8 核补丁和机器专用 ACPI。公开版使用上游键盘和电池驱动及原生 USB 映射。Fn 行为、电池和睡眠在这一公开组合下尚未重新做实机验证。
-- 安装期间增强版如遇黑屏，可回到基础 EFI，或在增强版副本的 Kernel → Add 中暂时停用 NootedRed 后重试。
+| 配置 | 内容与用法 |
+| --- | --- |
+| 基础 EFI | ZIP 内的 EFI 目录可直接复制。使用 OpenCore 内置选择器和基础显示；内置 Wi-Fi、蓝牙和核显加速由增强配置提供。 |
+| 增强 EFI | 在联网的 Mac 上双击包内「生成增强EFI.command」。它从上游下载固定版本并核对 SHA-256，在桌面生成新 EFI。先生成，再编辑该副本自己的 SMBIOS 标识，最后复制到 EFI 分区。 |
 
-## 机器标识和麦克风
+在其他系统上可按 [上游下载清单](../OpenCore/standalone/UPSTREAM-ASSETS.json) 核对 ZIP 的 SHA-256，将清单所列 kext 放入 EFI/OC/Kexts，然后用发布包的 Extras/config-extra-hardware.plist 作为 EFI/OC/config.plist。此时再填写自己的 SMBIOS 标识。安装期间增强版若遇黑屏，可先试基础 EFI，或在增强版副本中暂时禁用 NootedRed。
 
-公开版已去除私人 EFI 里的序列号、MLB、ROM、UUID 和蓝牙控制器标识。使用 Apple 账户服务前请生成自己的 SMBIOS 标识，保留机型 MacBookPro16,2。
+两套配置采用相同的 OpenCore 1.0.8、AMD 8 核补丁和机型 ACPI，公开版使用上游键盘与电池驱动及原生 USB 映射。Fn、电池及睡眠需要实机验证。基础和增强配置已通过 ocvalidate；启用项与驱动依赖已逐项检查。
 
-EFI 提供 SIP 位 0 的内核扩展签名例外。登录 Sequoia 后，运行 [1.0.1 麦克风发布包](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/v1.0.1) 的一键安装工具。按 macOS 提示批准扩展和重启，随后再次运行安装器选择默认输入。新版隔直驱动与 macOS 安装器都无需复制到 EFI。
+## 安装后
 
-## 验证范围
-
-基础和增强配置都通过 OpenCore 1.0.8 ocvalidate，启用文件与驱动依赖均已核对。增强工具已用校验通过的上游文件实际生成 EFI。公开组合尚未实机冷启动和重装验证，请作为预览版使用。
+- 使用增强 EFI 时，登录桌面后可从「系统设置 → Wi-Fi」尝试连接原装 Realtek 网卡。
+- 内置麦克风需要在系统里装独立驱动。用 [麦克风说明](麦克风.md) 中的 1.0.1 发布。EFI 已设置 SIP 位 0 的签名例外，macOS 仍可能要求批准与重启。
+- 如出现启动或硬件问题，请保留原引导，并记录实际使用的基础版或增强版、CPU、macOS 版本和故障阶段。分享配置前请先去除序列号、MLB、ROM 和系统 UUID。

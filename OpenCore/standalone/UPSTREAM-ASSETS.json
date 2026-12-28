@@ -1,0 +1,61 @@
+{
+  "NootedRed": {
+    "url": "https://github.com/ChefKissInc/NootedRed/releases/download/v0.8.10/NootedRed-0.8.10-RELEASE.zip",
+    "sha256": "28767001f2bbe12d648313e0e3b0c5adb1ac2c2d1f844e4212ee2f88d486da66",
+    "size": 1257970,
+    "kexts": [
+      "NootedRed.kext"
+    ]
+  },
+  "ECEnabler": {
+    "url": "https://github.com/averycblack/ECEnabler/releases/download/1.0.6/ECEnabler-1.0.6-RELEASE.zip",
+    "sha256": "e21149519856308c6c4c06e0917aef9e3423ff3e23b6ea77989099f4f2cf0f0a",
+    "size": 70625,
+    "kexts": [
+      "ECEnabler.kext"
+    ]
+  },
+  "AMFIPass": {
+    "url": "https://raw.githubusercontent.com/dortania/OpenCore-Legacy-Patcher/76516394fddb7ce4526ccbcc5b806795c30e9a89/payloads/Kexts/Acidanthera/AMFIPass-v1.4.1-RELEASE.zip",
+    "sha256": "07b266145906db41f4b13a7938fbb173ea28888cc1fa65f84417f8820adc961e",
+    "size": 191154,
+    "kexts": [
+      "AMFIPass.kext"
+    ]
+  },
+  "AirportRTW": {
+    "url": "https://github.com/souissiak1-maker/AirportRTW/releases/download/V2.3.3/AirportRTW-Sequoia-Release.zip",
+    "sha256": "c34945ff6558bfa226be5398a4e97b8677e4280a9351b65fbcebc355f1521099",
+    "size": 20181030,
+    "kexts": [
+      "AirportRTW.kext"
+    ]
+  },
+  "RealtekBluetooth": {
+    "url": "https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/releases/download/1.0.2/RealtekBluetoothFirmware-1.0.2-RELEASE.zip",
+    "sha256": "c738f1772eacf5c8bd0053f6065fdeab939c14820944e591063e95d017c870b3",
+    "size": 824909,
+    "kexts": [
+      "RealtekBTPatcher.kext",
+      "RealtekBluetoothFirmware.kext",
+      "RealtekBluetoothInjector.kext"
+    ]
+  },
+  "BlueToolFixup": {
+    "url": "https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip",
+    "sha256": "e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21",
+    "size": 5422378,
+    "kexts": [
+      "BlueToolFixup.kext",
+      "BrcmBluetoothInjector.kext",
+      "BrcmBluetoothInjectorLegacy.kext",
+      "BrcmFirmwareData.kext",
+      "BrcmFirmwareRepo.kext",
+      "BrcmNonPatchRAM.kext",
+      "BrcmNonPatchRAM2.kext",
+      "BrcmPatchRAM.kext",
+      "BrcmPatchRAM2.kext",
+      "BrcmPatchRAM3.kext"
+    ]
+  }
+}

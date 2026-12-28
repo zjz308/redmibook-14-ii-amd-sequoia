@@ -19,4 +19,6 @@ Bundled executables retain their upstream terms. Selected corresponding source a
 | VoodooInput 1.1.6 | https://github.com/acidanthera/VoodooInput/tree/8a8ac2bd7f0c3a153e2e5e20340ab31a00459660 |
 | AMD kernel patches (configuration) | https://github.com/AMD-OSX/AMD_Vanilla |
 
-Optional hardware components and their official versioned downloads are listed in Extras/UPSTREAM-ASSETS.json. They are fetched directly from their upstreams into a local EFI copy.
+See the [EFI release assets](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) for the binary package and its selected corresponding-source archive. The binary ZIP includes upstream license notices. Component-specific terms still apply.
+
+The [optional hardware manifest](UPSTREAM-ASSETS.json) records upstream download URLs, archive SHA-256 values and the kext names to extract. In the release ZIP the same manifest is in Extras. The expansion tool downloads these assets from their upstreams into a local EFI copy.
