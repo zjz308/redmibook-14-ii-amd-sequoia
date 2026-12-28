@@ -19,7 +19,7 @@
 
 在其他系统上可按 [上游下载清单](../OpenCore/standalone/UPSTREAM-ASSETS.json) 核对 ZIP 的 SHA-256，将清单所列 kext 放入 EFI/OC/Kexts，然后用发布包的 Extras/config-extra-hardware.plist 作为 EFI/OC/config.plist。此时再填写自己的 SMBIOS 标识。安装期间增强版若遇黑屏，可先试基础 EFI，或在增强版副本中暂时禁用 NootedRed。
 
-两套配置采用相同的 OpenCore 1.0.8、AMD 8 核补丁和机型 ACPI，公开版使用上游键盘与电池驱动及原生 USB 映射。Fn、电池及睡眠需要实机验证。基础和增强配置已通过 ocvalidate；启用项与驱动依赖已逐项检查。
+两套配置采用相同的 OpenCore 1.0.8、AMD 8 核补丁和机型 ACPI，公开版使用上游键盘与电池驱动及原生 USB 映射。公开版的 Fn、电池和睡眠需要独立实机验证。[现用 EFI 的硬件实测表](硬件兼容.md)已记录维护者通过的休眠与唤醒，硬件结果按配置分别记录。基础和增强配置已通过 ocvalidate；启用项与驱动依赖已逐项检查。
 
 ## 安装后
 
