@@ -1,0 +1,77 @@
+//
+//  AMDMicrophoneEngine.hpp
+//  AMDMicrophone
+//
+//  Created by Huy Duong on 30/06/2023.
+//
+
+#ifndef AMDMicrophoneEngine_hpp
+#define AMDMicrophoneEngine_hpp
+
+#include "AMDMicrophoneProfile.hpp"
+#if AMDMIC_PROFILE == AMDMIC_PROFILE_GENERIC
+#include "AMDMicrophoneDCBlocker.hpp"
+#endif
+
+#include <IOKit/audio/IOAudioEngine.h>
+
+#define NUM_PERIODS 4
+#define PERIOD_SIZE 8192
+#define BUFFER_SIZE (PERIOD_SIZE * NUM_PERIODS)
+
+#define SAMPLE_RATE  AMDMIC_SAMPLE_RATE
+#define NUM_CHANNELS 2
+#define SAMPLE_DEPTH 32
+#define SAMPLE_WIDTH 32
+#define FRAME_SIZE   (NUM_CHANNELS * SAMPLE_WIDTH / 8)
+#define PERIOD_FRAMES (PERIOD_SIZE / FRAME_SIZE)
+#define NUM_FRAMES   (BUFFER_SIZE / FRAME_SIZE)
+#define MAX_VOLUME   100
+
+class AMDMicrophoneDevice;
+
+class AMDMicrophoneEngine : public IOAudioEngine {
+    OSDeclareDefaultStructors(AMDMicrophoneEngine);
+
+    AMDMicrophoneDevice* audioDevice;
+    UInt32 volume = AMDMIC_DEFAULT_VOLUME;
+    UInt32 startupFadeFrame = AMDMIC_STARTUP_FADE_FRAMES;
+    float expanderEnvelope = 0.0f;
+    float expanderGain = 1.0f;
+#if AMDMIC_PROFILE == AMDMIC_PROFILE_GENERIC
+    AMDMicrophoneDCBlocker dcBlocker;
+#else
+    float highPassPreviousInput = 0.0f;
+    float highPassPreviousOutput = 0.0f;
+#endif
+    UInt64 convertedFrameCount = 0;
+    UInt64 inputOverloadFrameCount = 0;
+
+    bool createControls();
+    IOAudioStream* createNewAudioStream(
+        IOAudioStreamDirection direction, void* sampleBuffer, UInt32 sampleBufferSize
+    );
+    static IOReturn gainChangeHandler(
+        IOService* target, IOAudioControl* gainControl, SInt32 oldValue, SInt32 newValue
+    );
+
+public:
+    bool init(AMDMicrophoneDevice* device);
+    void free() override;
+
+    bool initHardware(IOService* provider) override;
+    void stop(IOService* provider) override;
+
+    IOReturn convertInputSamples(
+        const void* sampleBuf, void* destBuf, UInt32 firstSampleFrame, UInt32 numSampleFrames,
+        const IOAudioStreamFormat* streamFormat, IOAudioStream* audioStream
+    );
+    UInt32 getCurrentSampleFrame() override;
+    IOReturn performAudioEngineStart() override;
+    IOReturn performAudioEngineStop() override;
+    IOReturn performFormatChange(
+        IOAudioStream* audioStream, const IOAudioStreamFormat* newFormat, const IOAudioSampleRate* newSampleRate
+    ) override;
+};
+
+#endif /* AMDMicrophoneEngine_hpp */
