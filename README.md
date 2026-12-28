@@ -4,7 +4,11 @@
 
 已在本机 macOS 15.8.5（24H350）上验证驱动加载、测试音和人声。默认输入为 AMD Digital Microphone (Continuity Generic)。20 Hz 高通将实测直流偏置从约 0.15 FS 降到 0.0005 FS 以下。其他机型和 macOS 大版本尚未验证。
 
-## 下载并使用
+## 从零准备启动 EFI
+
+[下载完整 EFI 基础预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview)。同型号 Ryzen 7 4700U 用户可将 ZIP 中的 EFI 目录放到新启动 U 盘的 FAT32 EFI 分区。需要核显加速、内置 Wi-Fi 或蓝牙时，先运行包内的增强工具。详见 [从零准备 EFI](docs/新装EFI.md)。
+
+## 已有 OpenCore 时安装麦克风
 
 1. [下载 RedmiBook14II-Sequoia-Mic-v1.0.1.zip](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/download/v1.0.1/RedmiBook14II-Sequoia-Mic-v1.0.1.zip)，解压到本地并保留完整目录。
 2. 已能从 OpenCore 启动 macOS 且现用 EFI 的 csr-active-config 为 01000000 时，直接双击 **一键安装麦克风.command**。
@@ -17,11 +21,11 @@
 ## 文件范围
 
 - [OpenCore 参考配置](OpenCore/config.reference.plist) 已清除序列号、MLB、ROM、系统 UUID 和本机蓝牙控制器数据。准备工具会从你的可启动 EFI 制作副本，并保留你的本机标识。
-- 项目以前置的可启动 OpenCore EFI 为基础。完整 macOS 安装介质、私人 EFI 备份和第三方引导二进制留在各自的来源。
+- 本仓库提供可直接复制的基础 EFI 预览版和独立的麦克风安装包。增强组件从其上游下载。macOS 安装介质和私人 EFI 备份留在本地。
 - [麦克风源码](source/AMDMicrophone) 基于 [AMDMicrophone Continuity v1.0.0](https://github.com/hrx114514x/AMDMicrophone-Continuity/releases/tag/continuity-v1.0.0)，沿用其 MIT 许可证。1.0.1 是本项目的隔直构建。
 
 此软件为非官方项目，系统升级、休眠唤醒和其他硬件组合需要单独验证。
 
 ## English quick start
 
-Download the ZIP from **Releases**. It contains the built microphone driver and utilities for the RedmiBook 14 II AMD with Ryzen 7 4700U and macOS Sequoia 15. A functioning OpenCore EFI is required. Use the EFI copy utility if SIP bit 0 is not enabled, then run the installer, approve the extension in macOS, reboot, and run the installer again to select the microphone.
+Download the ZIP from **Releases**. It contains the built microphone driver and utilities for the RedmiBook 14 II AMD with Ryzen 7 4700U and macOS Sequoia 15. See the separate standalone EFI preview release or start from an existing compatible OpenCore EFI. Use the EFI copy utility if SIP bit 0 is not enabled, then run the installer, approve the extension in macOS, reboot, and run the installer again to select the microphone.
