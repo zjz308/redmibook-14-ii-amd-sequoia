@@ -1,6 +1,6 @@
 # RedmiBook 14 II 锐龙版 4700U · OpenCore EFI
 
-面向 **RedmiBook 14 II 锐龙版、TM1951 主板、Ryzen 7 4700U（8 核）** 的 macOS Sequoia 15 启动 EFI。仓库另外提供内置麦克风驱动和自检工具。4500U 等其他配置需要单独适配。
+面向 **RedmiBook 14 II 锐龙版、TM1951 主板、Ryzen 7 4700U（8 核）** 的 macOS Sequoia 15 启动 EFI。仓库另外提供内置麦克风驱动、蓝牙唤醒恢复登录项和自检工具。4500U 等其他配置需要单独适配。
 
 ## 下载
 
@@ -8,8 +8,11 @@
 | --- | --- | --- |
 | 从零制作启动 U 盘 | [OpenCore EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) | [新装 EFI](docs/新装EFI.md) |
 | 在已能启动的 Sequoia 上修复内置麦克风 | [麦克风修复 1.0.1](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/v1.0.1) | [安装、批准与验证](docs/麦克风.md) |
+| 蓝牙在合盖唤醒后搜不到或连不上设备 | [蓝牙唤醒恢复 1.0.0](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/bluetooth-wake-v1.0.0) | [一键安装与停用](docs/蓝牙唤醒恢复.md) |
 
 请下载发布页 **Assets** 中对应的 ZIP。GitHub 的 **Source code** 压缩包用于查阅源码。发布页显示的 **Latest** 是麦克风修复；独立 EFI 仍标为 **Pre-release**。
+
+蓝牙唤醒恢复作为当前用户的 **macOS 登录项** 运行，双击脚本即可安装和停用，无需修改 EFI。
 
 ## OpenCore EFI
 
@@ -35,4 +38,4 @@
 
 ## English
 
-OpenCore EFI preview for the RedmiBook 14 II AMD, TM1951 and Ryzen 7 4700U, targeting macOS Sequoia 15. Download the EFI ZIP from the EFI prerelease and copy its EFI directory to the FAT32 EFI system partition. The base and expanded configurations passed static checks; a real-hardware cold boot of the public package remains unverified. The separate microphone release was tested on the original system.
+OpenCore EFI preview for the RedmiBook 14 II AMD, TM1951 and Ryzen 7 4700U, targeting macOS Sequoia 15. Download the EFI ZIP from the EFI prerelease and copy its EFI directory to the FAT32 EFI system partition. The base and expanded configurations passed static checks; a real-hardware cold boot of the public package remains unverified. The separate microphone release was tested on the original system. The Bluetooth wake recovery download installs a per-user macOS login agent with one-click removal. It can recover the tested Realtek Bluetooth controller after wake without changing EFI.

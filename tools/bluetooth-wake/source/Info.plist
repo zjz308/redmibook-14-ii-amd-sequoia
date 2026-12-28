@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>RedmiBook 蓝牙唤醒恢复</string>
+    <key>CFBundleExecutable</key>
+    <string>RedmiBookBluetoothWake</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.rb14.BluetoothWakeRecovery</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>RedmiBook Bluetooth Wake</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>15.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>用于判断睡眠唤醒后的蓝牙故障，在需要时恢复蓝牙及已配对的漫步者音箱。</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>用于恢复已配对的漫步者蓝牙音箱。</string>
+</dict>
+</plist>
