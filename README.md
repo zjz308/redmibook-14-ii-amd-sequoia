@@ -1,6 +1,8 @@
 # RedmiBook 14 II 锐龙版 4700U · OpenCore EFI
 
 面向 **RedmiBook 14 II 锐龙版、TM1951 主板、Ryzen 7 4700U（8 核）** 的 macOS Sequoia 15 启动 EFI。仓库另外提供内置麦克风驱动、蓝牙唤醒恢复登录项和自检工具。4500U 等其他配置需要单独适配。
+![Uploading f2da25e3-5c8d-4a35-9178-9b62280f622b.png…]()
+
 
 ## 下载
 
