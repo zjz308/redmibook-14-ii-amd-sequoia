@@ -35,6 +35,7 @@
 - [OpenCore 参考配置及已有 EFI 的修改方法](docs/OpenCore.md)
 - [EFI 组件来源与许可证](OpenCore/standalone/SOURCES.md)
 - [麦克风驱动源码与构建说明](source/AMDMicrophone/BUILD.md)
+- [WorkBuddy 兼容模式与 512 MiB 显存实测](docs/WorkBuddy与显存.md)
 
 ## English
 
