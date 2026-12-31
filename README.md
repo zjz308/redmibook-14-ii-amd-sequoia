@@ -41,6 +41,7 @@
 - [EFI 组件来源与许可证](OpenCore/standalone/SOURCES.md)
 - [麦克风驱动源码与构建说明](source/AMDMicrophone/BUILD.md)
 - [WorkBuddy 兼容模式与 512 MiB 显存实测](docs/WorkBuddy与显存.md)
+- [剪映复杂时间线、4K 导出与显存实测](docs/剪映4K与显存实测.md)
 - [在「关于本机」显示真实机型](docs/关于本机.md)
 
 ## English

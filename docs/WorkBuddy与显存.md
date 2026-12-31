@@ -31,6 +31,8 @@
 
 [macOS 屏幕保护程序设置](https://support.apple.com/zh-cn/guide/mac-help/mchl4b68853d/15.0/mac/15.0) · [xiaot-evo 处理逻辑](https://github.com/xiaot-evo/NootedRed/blob/v0.9.3/NootedRed/DeviceProfile.hpp#L62-L76) · [Chromium SwiftShader 说明](https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/swiftshader.md)
 
+后续剪映测试覆盖 16 分钟三轨时间线、720p 代理与一段 4K 硬件导出。[剪映复杂时间线、4K 导出与显存实测](剪映4K与显存实测.md)
+
 ## 重跑 Metal 分配测试
 
 使用 Xcode 命令行工具在仓库根目录编译并运行。探针针对 Metal 建议工作集为 512 MiB 的 Renoir。每次只提交一项共享或私有缓冲区测试，大小为 16 MiB、32 MiB 或 66,387,968 字节。每段抽查首尾，输出逐项 JSON。若检测到 GPU 已恢复、可用空间不足或读回失败，程序提前退出。
