@@ -9,7 +9,7 @@
 
 | 你要做什么 | 下载 | 使用说明 |
 | --- | --- | --- |
-| 从零制作启动 U 盘 | [OpenCore EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) | [新装 EFI](docs/新装EFI.md) |
+| 从零制作启动 U 盘 | [OpenCore EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.1-preview) | [新装 EFI](docs/新装EFI.md) |
 | 在已能启动的 Sequoia 上修复内置麦克风 | [麦克风修复 1.0.1](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/v1.0.1) | [安装、批准与验证](docs/麦克风.md) |
 | 蓝牙在合盖唤醒后搜不到或连不上设备 | [蓝牙唤醒恢复 1.0.0](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/bluetooth-wake-v1.0.0) | [一键安装与停用](docs/蓝牙唤醒恢复.md) |
 

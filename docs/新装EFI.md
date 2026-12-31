@@ -4,7 +4,7 @@
 
 ## 下载与复制
 
-1. 从 [EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.0-preview) 的 **Assets** 下载 **RedmiBook14II-4700U-Sequoia-efi-v1.1.0-preview.zip**。Sources.zip 是上游源码附件。可用 shasum -a 256 对下载的 ZIP 计算 SHA-256，再与发布页校验清单里的同名文件一行比较。
+1. 从 [EFI 预览版](https://github.com/zjz308/redmibook-14-ii-amd-sequoia/releases/tag/efi-v1.1.1-preview) 的 **Assets** 下载 **RedmiBook14II-4700U-Sequoia-efi-v1.1.1-preview.zip**。RealtekBluetoothFirmware-1.0.3-Source.zip 是蓝牙补丁的上游源码附件。可用 shasum -a 256 对下载的 ZIP 计算 SHA-256，再与发布页校验清单里的同名文件一行比较。
 2. 自行准备 Sequoia 15 安装介质，或使用已有的 Sequoia 系统。制作安装介质时请根据 Apple 的说明核对目标盘。 [Apple 可引导安装介质说明](https://support.apple.com/zh-cn/101578)
 3. 找到目标 GPT 启动 U 盘的 **FAT32 EFI 分区**。把解压后的整个 EFI 目录复制到此分区根目录。最终路径应为 EFI/BOOT/BOOTX64.efi 与 EFI/OC/config.plist。先确认目标磁盘是外置 U 盘，保留其原 EFI 和一份可用引导。
 4. 在固件启动菜单选择该 U 盘的 UEFI 启动项，再在 OpenCore 里选 Sequoia 安装卷或已安装的系统卷。
