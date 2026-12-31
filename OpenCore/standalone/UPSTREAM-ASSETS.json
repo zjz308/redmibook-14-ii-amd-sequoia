@@ -36,7 +36,6 @@
     "sha256": "c738f1772eacf5c8bd0053f6065fdeab939c14820944e591063e95d017c870b3",
     "size": 824909,
     "kexts": [
-      "RealtekBTPatcher.kext",
       "RealtekBluetoothFirmware.kext",
       "RealtekBluetoothInjector.kext"
     ]
@@ -56,6 +55,14 @@
       "BrcmPatchRAM.kext",
       "BrcmPatchRAM2.kext",
       "BrcmPatchRAM3.kext"
+    ]
+  },
+  "RealtekBTPatcher": {
+    "url": "https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/releases/download/1.0.3/RealtekBluetoothFirmware-1.0.3-RELEASE.zip",
+    "sha256": "8116fffbd0fed08977e4d804da1f3c8f15de2aca5747032ae637a7752a991573",
+    "size": 826825,
+    "kexts": [
+      "RealtekBTPatcher.kext"
     ]
   }
 }

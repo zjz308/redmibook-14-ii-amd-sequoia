@@ -1907,7 +1907,7 @@
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
 			<dict>
 				<key>boot-args</key>
-				<string>keepsyms=1 debug=0x100 -vi2c-force-polling rtcfx_exclude=0E-FF alcid=21</string>
+				<string>keepsyms=1 debug=0x100 -vi2c-force-polling rtcfx_exclude=0E-FF alcid=21 -rtbtlefix</string>
 				<key>csr-active-config</key>
 				<data>
 				AQAAAA==
